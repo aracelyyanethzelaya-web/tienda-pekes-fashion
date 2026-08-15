@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pekes Fashion - Cute & Playful Kids Clothing Store</title>
+  <meta name="description"
+    content="Shop adorable, high-quality, organic clothing for babies, toddlers, and kids at Pekes Fashion. Cheerful styles made for big adventures!">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* CSS Variables & Design System */
+    :root {
+      --primary: #4A90E2;
+      --primary-light: #EBF4FF;
+      --primary-dark: #2B6CB0;
+
+      --pink: #FF85A1;
+      --pink-light: #FFEBF0;
+
+      --mint: #2ECC71;
+      --mint-light: #E8F8F5;
+
+      --yellow: #FFD166;
+      --yellow-light: #FFF9E6;
+
+      --purple: #9B5DE5;
+      --purple-light: #F5EEFD;
+
+      --bg-page: #F7FAFC;
+      --card-bg: #FFFFFF;
+      --text-main: #2D3748;
+      --text-muted: #718096;
+      --border-color: #EDF2F7;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 999px;
+
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 25px rgba(74, 144, 226, 0.08);
+      --shadow-lg: 0 18px 40px rgba(74, 144, 226, 0.15);
+      --shadow-hover: 0 20px 35px rgba(255, 133, 161, 0.2);
+
+      --font-heading: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Quicksand', sans-serif;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Reset & Global Base Styles */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: var(--font-heading);
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: var(--font-heading);
+      border: none;
+      cursor: pointer;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Top Announcement Bar */
+    .announcement-bar {
+      background: linear-gradient(90deg, #FF85A1, #FFD166, #2ECC71, #4A90E2);
+      background-size: 300% 300%;
+      animation: gradientShift 6s ease infinite;
+      color: #ffffff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Header & Navigation */
+    .header {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--pink-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--yellow-light);
+      border: 3px solid var(--yellow);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(255, 209, 102, 0.4);
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-4px) rotate(5deg);
+      }
+    }
+
+    .logo-text span {
+      color: var(--pink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cart-btn {
+      background: linear-gradient(135deg, var(--pink), #FF6584);
+      color: white;
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(255, 133, 161, 0.35);
+      position: relative;
+    }
+
+    .cart-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 24px rgba(255, 133, 161, 0.5);
+    }
+
+    .cart-count {
+      background-color: var(--yellow);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      min-width: 24px;
+      text-align: center;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .cart-count.bump {
+      transform: scale(1.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at 10% 20%, var(--primary-light) 0%, var(--pink-light) 50%, var(--yellow-light) 100%);
+      padding: 60px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      color: var(--purple);
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: 3.2rem;
+      margin-bottom: 18px;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .hero-title span {
+      color: var(--primary);
+      position: relative;
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 480px;
+    }
+
+    .hero-btn {
+      background-color: var(--primary);
+      color: white;
+      padding: 14px 32px;
+      border-radius: var(--radius-full);
+      font-size: 1.1rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(74, 144, 226, 0.4);
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card {
+      background: white;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 420px;
+      border: 4px solid #ffffff;
+      transform: rotate(2deg);
+      transition: var(--transition);
+    }
+
+    .hero-card:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .hero-svg-preview {
+      width: 100%;
+      height: 260px;
+      background: linear-gradient(135deg, var(--mint-light), var(--primary-light));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Floating elements */
+    .floating-shape {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+
+    .shape-1 {
+      width: 60px;
+      height: 60px;
+      background: var(--pink);
+      top: 10%;
+      right: 5%;
+      animation: floatSlow 4s ease-in-out infinite alternate;
+    }
+
+    .shape-2 {
+      width: 40px;
+      height: 40px;
+      background: var(--yellow);
+      bottom: 15%;
+      left: 3%;
+      animation: floatSlow 3s ease-in-out 1s infinite alternate;
+    }
+
+    /* Features Strip */
+    .features-strip {
+      background-color: white;
+      padding: 30px 24px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .features-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      transition: var(--transition);
+    }
+
+    .feature-item:hover {
+      transform: translateY(-2px);
+      background: white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .feature-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .feature-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Content & Catalog */
+    .main-content {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-subtitle {
+      color: var(--pink);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      color: var(--text-main);
+    }
+
+    /* Filter Controls */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+      background: white;
+      padding: 16px 24px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 2px solid transparent;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background-color: var(--primary);
+      color: white;
+      box-shadow: 0 6px 16px rgba(74, 144, 226, 0.3);
+    }
+
+    .search-sort-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-input {
+      font-family: var(--font-body);
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      border: 2px solid var(--border-color);
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+      width: 200px;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    /* Product Card */
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .product-card.hidden {
+      display: none;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--pink-light);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: var(--yellow);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      z-index: 2;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      text-transform: uppercase;
+    }
+
+    .card-wishlist {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .card-wishlist:hover {
+      transform: scale(1.15);
+      background-color: var(--pink-light);
+    }
+
+    .card-wishlist.active svg {
+      fill: var(--pink);
+      stroke: var(--pink);
+    }
+
+    .product-img-wrapper {
+      height: 220px;
+      background-color: var(--bg-page);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    .product-img-wrapper svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img-wrapper svg {
+      transform: scale(1.08) rotate(1deg);
+    }
+
+    .product-details {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-category-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+      color: #F59E0B;
+      margin-bottom: 14px;
+    }
+
+    .rating-count {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-left: 4px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .product-price {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .add-to-cart-btn {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .add-to-cart-btn:hover {
+      background-color: var(--primary);
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0 6px 14px rgba(74, 144, 226, 0.3);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: white;
+      color: var(--text-main);
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+      border-left: 5px solid var(--mint);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      animation: slideInRight 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), fadeOut 0.4s 2.6s forwards;
+    }
+
+    @keyframes slideInRight {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        transform: translateY(10px);
+        visibility: hidden;
+      }
+    }
+
+    /* Cart Drawer Side Modal */
+    .cart-drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(45, 55, 72, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .cart-drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      background: white;
+      z-index: 999;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-drawer-header {
+      padding: 20px 24px;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-page);
+    }
+
+    .cart-drawer-title {
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .close-drawer-btn {
+      background: white;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .close-drawer-btn:hover {
+      background: var(--pink-light);
+      color: var(--pink);
+    }
+
+    .cart-drawer-items {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .empty-cart-msg {
+      text-align: center;
+      margin: auto 0;
+      color: var(--text-muted);
+    }
+
+    .empty-cart-icon {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+    }
+
+    .cart-item-img {
+      width: 60px;
+      height: 60px;
+      background: white;
+      border-radius: var(--radius-sm);
+      padding: 4px;
+    }
+
+    .cart-item-info {
+      flex-grow: 1;
+    }
+
+    .cart-item-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-price {
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      background: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+    }
+
+    .qty-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .remove-item-btn {
+      color: #E53E3E;
+      background: none;
+      font-size: 1.1rem;
+      padding: 4px;
+    }
+
+    .cart-drawer-footer {
+      padding: 20px 24px;
+      border-top: 2px solid var(--border-color);
+      background: white;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: var(--mint);
+      color: white;
+      padding: 14px;
+      border-radius: var(--radius-full);
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(46, 204, 113, 0.3);
+    }
+
+    .checkout-btn:hover {
+      background: #27AE60;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .footer {
+      background-color: white;
+      border-top: 4px solid var(--yellow-light);
+      padding: 60px 24px 24px;
+      margin-top: 80px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      margin-top: 14px;
+      max-width: 300px;
+    }
+
+    .footer-col-title {
+      font-size: 1.15rem;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      padding-left: 4px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .newsletter-input {
+      font-family: var(--font-body);
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      border: 2px solid var(--border-color);
+      font-size: 0.9rem;
+      flex-grow: 1;
+      outline: none;
+    }
+
+    .newsletter-btn {
+      background: var(--pink);
+      color: white;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+    }
+
+    .newsletter-btn:hover {
+      background: #FF6584;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 992px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-description {
+        margin: 0 auto 28px;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        /* Can be toggled or simplified */
+      }
+
+      .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-sort-group {
+        flex-direction: column;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    🎉 Free Shipping on all orders over $50! Use code <strong>PEKES20</strong> for 20% off your first order! 🎈
+  </div>
+
+  <!-- Header Section -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">🧸</div>
+        <div class="logo-text">Pekes <span>Fashion</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#products">Collection</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="cartBtn" class="cart-btn" aria-label="View Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>Cart</span>
+          <span id="cartCountBadge" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="shape-1 floating-shape"></div>
+    <div class="shape-2 floating-shape"></div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          ✨ New Summer Collection 2026
+        </div>
+        <h1 class="hero-title">
+          Little Style for <span>Big Adventures!</span> 🎨
+        </h1>
+        <p class="hero-description">
+          Discover bright, super-soft, organic clothes crafted specifically for playtime, cozy naps, and joyful growing
+          moments.
+        </p>
+        <a href="#products" class="hero-btn">
+          Explore Clothes ↓
+        </a>
+      </div>
+
+      <div class="hero-image-wrapper">
+        <div class="hero-card">
+          <div class="hero-svg-preview">
+            <!-- Cute SVG Banner Illustration -->
+            <svg width="240" height="200" viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Cloud -->
+              <path
+                d="M50 140 C50 120 70 100 95 105 C105 85 135 85 150 100 C165 90 190 100 190 120 C200 130 200 150 180 160 C180 160 60 160 50 140 Z"
+                fill="#FFFFFF" opacity="0.9" />
+              <!-- Sunshine -->
+              <circle cx="190" cy="50" r="28" fill="#FFD166" />
+              <path
+                d="M190 12V20 M190 80V88 M152 50H144 M236 50H228 M163 23L168 28 M212 72L217 77 M163 77L168 72 M212 28L217 23"
+                stroke="#FFD166" stroke-width="4" stroke-linecap="round" />
+              <!-- Cute Bear Shirt -->
+              <rect x="75" y="65" width="90" height="85" rx="16" fill="#FF85A1" />
+              <!-- Sleeves -->
+              <path d="M75 75 L50 95 L62 110 L75 95 Z" fill="#FF85A1" />
+              <path d="M165 75 L190 95 L178 110 L165 95 Z" fill="#FF85A1" />
+              <!-- Bear Face on Shirt -->
+              <circle cx="120" cy="110" r="22" fill="#FFFFFF" />
+              <circle cx="112" cy="105" r="3" fill="#2D3748" />
+              <circle cx="128" cy="105" r="3" fill="#2D3748" />
+              <ellipse cx="120" cy="113" rx="6" ry="4" fill="#FF85A1" />
+              <!-- Hanger -->
+              <path d="M120 40 C120 30 130 30 130 38 C130 45 120 50 120 65 L85 75 L155 75 Z" stroke="#4A90E2"
+                stroke-width="4" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <h3 style="font-size: 1.1rem; color: var(--text-main);">Organic Cloud Onesie</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">100% Super Soft Cotton</p>
+            </div>
+            <span
+              style="font-family: var(--font-heading); font-size: 1.25rem; font-weight:700; color: var(--primary);">$24.99</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Strip -->
+  <section class="features-strip">
+    <div class="features-container">
+      <div class="feature-item">
+        <div class="feature-icon" style="background: var(--pink-light); color: var(--pink);">🌿</div>
+        <div>
+          <div class="feature-title">100% Organic</div>
+          <div class="feature-desc">Hypoallergenic & soft fabric</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon" style="background: var(--yellow-light); color: #D97706;">🚀</div>
+        <div>
+          <div class="feature-title">Fast Shipping</div>
+          <div class="feature-desc">Free delivery on orders $50+</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon" style="background: var(--mint-light); color: var(--mint);">🔄</div>
+        <div>
+          <div class="feature-title">Easy Returns</div>
+          <div class="feature-desc">30 days hassle-free exchange</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon" style="background: var(--purple-light); color: var(--purple);">🛡️</div>
+        <div>
+          <div class="feature-title">Kid-Safe Tested</div>
+          <div class="feature-desc">No hazardous dyes or clips</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <main class="main-content">
+
+    <div class="section-header" id="products">
+      <div class="section-subtitle">Handpicked Collection</div>
+      <h2 class="section-title">Explore Trendy Pekes Styles 🌟</h2>
+    </div>
+
+    <!-- Filter & Search Controls -->
+    <div class="filter-bar">
+      <div class="filter-buttons" id="filterContainer">
+        <button class="filter-btn active" data-filter="all">✨ All Products</button>
+        <button class="filter-btn" data-filter="babies">👶 Babies (0-24m)</button>
+        <button class="filter-btn" data-filter="toddlers">🧒 Toddlers (2-4y)</button>
+        <button class="filter-btn" data-filter="kids">🎒 Kids (5-12y)</button>
+      </div>
+
+      <div class="search-sort-group">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search clothes..."
+          aria-label="Search clothing">
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <section class="product-grid" id="productGrid">
+
+      <!-- Product 1: Babies -->
+      <article class="product-card" data-category="babies" data-name="Pastel Cloud Onesie" data-price="24.99">
+        <div class="card-badge">Best Seller</div>
+        <div class="card-wishlist" title="Add to Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+        </div>
+        <div class="product-img-wrapper">
+          <!-- Cute SVG Artwork for Product 1 -->
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" rx="16" fill="#EBF4FF" />
+            <!-- Cute Onesie -->
+            <path
+              d="M60 45 C60 45 80 55 100 55 C120 55 140 45 140 45 L155 70 L135 85 L135 140 C135 150 120 160 100 160 C80 160 65 150 65 140 L65 85 L45 70 Z"
+              fill="#90CDF4" />
+            <path d="M75 145 C75 145 100 135 125 145" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+            <circle cx="100" cy="95" r="16" fill="#FFF9E6" />
+            <path d="M92 95 Q100 88 108 95" stroke="#FFD166" stroke-width="3" fill="none" />
+            <!-- Cloud pattern -->
+            <circle cx="82" cy="70" r="5" fill="#FFFFFF" />
+            <circle cx="118" cy="120" r="6" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div class="product-details">
+          <span class="product-category-tag">Babies (0-24m)</span>
+          <h3 class="product-title">Pastel Cloud Onesie</h3>
+          <div class="product-rating">
+            ★★★★★ <span class="rating-count">(48)</span>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$24.99</span>
+            <button class="add-to-cart-btn" data-id="1" data-name="Pastel Cloud Onesie" data-price="24.99">
+              <span>+ Add</span> 🛒
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 2: Toddlers -->
+      <article class="product-card" data-category="toddlers" data-name="Dino Spikes Mint Hoodie" data-price="32.50">
+        <div class="card-badge" style="background: var(--mint); color: white;">New</div>
+        <div class="card-wishlist" title="Add to Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+        </div>
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" rx="16" fill="#E8F8F5" />
+            <!-- Hoodie body -->
+            <path d="M55 75 L80 40 C90 35 110 35 120 40 L145 75 L135 160 L65 160 Z" fill="#6EE7B7" />
+            <!-- Sleeves -->
+            <path d="M55 75 L30 115 L50 125 L65 95 Z" fill="#34D399" />
+            <path d="M145 75 L170 115 L150 125 L135 95 Z" fill="#34D399" />
+            <!-- Dino Spikes -->
+            <polygon points="100,25 93,38 107,38" fill="#FFD166" />
+            <polygon points="112,30 107,42 117,42" fill="#FF85A1" />
+            <!-- Zipper -->
+            <line x1="100" y1="55" x2="100" y2="160" stroke="#047857" stroke-width="3" stroke-dasharray="4 2" />
+            <!-- Pockets -->
+            <path d="M72 130 H92 V150 H72 Z" fill="#A7F3D0" />
+            <path d="M108 130 H128 V150 H108 Z" fill="#A7F3D0" />
+          </svg>
+        </div>
+        <div class="product-details">
+          <span class="product-category-tag">Toddlers (2-4y)</span>
+          <h3 class="product-title">Dino Spikes Mint Hoodie</h3>
+          <div class="product-rating">
+            ★★★★★ <span class="rating-count">(32)</span>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$32.50</span>
+            <button class="add-to-cart-btn" data-id="2" data-name="Dino Spikes Mint Hoodie" data-price="32.50">
+              <span>+ Add</span> 🛒
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 3: Kids -->
+      <article class="product-card" data-category="kids" data-name="Rainbow Stripe Knit Sweater" data-price="38.00">
+        <div class="card-badge" style="background: var(--purple); color: white;">Popular</div>
+        <div class="card-wishlist" title="Add to Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+        </div>
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" rx="16" fill="#F5EEFD" />
+            <!-- Rainbow Sweater Stripes -->
+            <path d="M50 70 L75 45 C90 40 110 40 125 45 L150 70 L140 160 L60 160 Z" fill="#FFFFFF" />
+            <rect x="60" y="70" width="80" height="15" fill="#FF85A1" />
+            <rect x="60" y="85" width="80" height="15" fill="#FFD166" />
+            <rect x="60" y="100" width="80" height="15" fill="#6EE7B7" />
+            <rect x="60" y="115" width="80" height="15" fill="#90CDF4" />
+            <rect x="60" y="130" width="80" height="15" fill="#C084FC" />
+            <!-- Collar -->
+            <path d="M85 45 C85 58 115 58 115 45" stroke="#7E22CE" stroke-width="4" fill="none" />
+          </svg>
+        </div>
+        <div class="product-details">
+          <span class="product-category-tag">Kids (5-12y)</span>
+          <h3 class="product-title">Rainbow Stripe Sweater</h3>
+          <div class="product-rating">
+            ★★★★☆ <span class="rating-count">(29)</span>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$38.00</span>
+            <button class="add-to-cart-btn" data-id="3" data-name="Rainbow Stripe Sweater" data-price="38.00">
+              <span>+ Add</span> 🛒
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 4: Toddlers -->
+      <article class="product-card" data-category="toddlers" data-name="Sunshine Denim Overalls" data-price="34.99">
+        <div class="card-badge" style="background: var(--pink); color: white;">20% OFF</div>
+        <div class="card-wishlist" title="Add to Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+        </div>
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" rx="16" fill="#FFF9E6" />
+            <!-- Denim Overalls -->
+            <path d="M70 70 H130 V100 H140 V165 H110 V140 H90 V165 H60 V100 H70 Z" fill="#60A5FA" />
+            <!-- Straps & Buttons -->
+            <line x1="75" y1="40" x2="75" y2="70" stroke="#2563EB" stroke-width="6" />
+            <line x1="125" y1="40" x2="125" y2="70" stroke="#2563EB" stroke-width="6" />
+            <circle cx="75" cy="72" r="4" fill="#FFD166" />
+            <circle cx="125" cy="72" r="4" fill="#FFD166" />
+            <!-- Sunshine Embroidered Pocket -->
+            <path d="M85 85 H115 V105 H85 Z" fill="#3B82F6" />
+            <circle cx="100" cy="95" r="6" fill="#FFD166" />
+          </svg>
+        </div>
+        <div class="product-details">
+          <span class="product-category-tag">Toddlers (2-4y)</span>
+          <h3 class="product-title">Sunshine Denim Overalls</h3>
+          <div class="product-rating">
+            ★★★★★ <span class="rating-count">(54)</span>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$34.99</span>
+            <button class="add-to-cart-btn" data-id="4" data-name="Sunshine Denim Overalls" data-price="34.99">
+              <span>+ Add</span> 🛒
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 5: Babies -->
+      <article class="product-card" data-category="babies" data-name="Lavender Beanie & Booties Set" data-price="19.99">
+        <div class="card-badge">Gift Pick</div>
+        <div class="card-wishlist" title="Add to Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+        </div>
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" rx="16" fill="#FFEBF0" />
+            <!-- Beanie Hat -->
+            <path d="M60 90 C60 55 140 55 140 90 Z" fill="#C084FC" />
+            <rect x="55" y="85" width="90" height="15" rx="4" fill="#A855F7" />
+            <circle cx="100" cy="50" r="12" fill="#FFFFFF" />
+            <!-- Bootie 1 -->
+            <path d="M65 130 C65 120 85 120 90 130 L95 150 C95 155 85 160 70 160 C60 160 65 145 65 130 Z"
+              fill="#C084FC" />
+            <!-- Bootie 2 -->
+            <path d="M110 130 C110 120 130 120 135 130 L140 150 C140 155 130 160 115 160 C105 160 110 145 110 130 Z"
+              fill="#C084FC" />
+          </svg>
+        </div>
+        <div class="product-details">
+          <span class="product-category-tag">Babies (0-24m)</span>
+          <h3 class="product-title">Lavender Beanie & Booties</h3>
+          <div class="product-rating">
+            ★★★★★ <span class="rating-count">(61)</span>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$19.99</span>
+            <button class="add-to-cart-btn" data-id="5" data-name="Lavender Beanie & Booties" data-price="19.99">
+              <span>+ Add</span> 🛒
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 6: Kids -->
+      <article class="product-card" data-category="kids" data-name="Floral Bloom Twirl Dress" data-price="29.99">
+        <div class="card-badge" style="background: var(--pink); color: white;">Trending</div>
+        <div class="card-wishlist" title="Add to Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+        </div>
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" rx="16" fill="#FFEBF0" />
+            <!-- Dress Top -->
+            <path d="M75 45 L60 85 L140 85 L125 45 Z" fill="#FF85A1" />
+            <!-- Twirl Skirt -->
+            <path d="M60 85 L35 160 C80 175 120 175 165 160 L140 85 Z" fill="#F472B6" />
+            <!-- Bow -->
+            <circle cx="100" cy="85" r="6" fill="#FFD166" />
+            <polygon points="100,85 88,80 88,90" fill="#FFD166" />
+            <polygon points="100,85 112,80 112,90" fill="#FFD166" />
+            <!-- Flowers -->
+            <circle cx="70" cy="125" r="4" fill="#FFFFFF" />
+            <circle cx="130" cy="135" r="4" fill="#FFFFFF" />
+            <circle cx="100" cy="145" r="4" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div class="product-details">
+          <span class="product-category-tag">Kids (5-12y)</span>
+          <h3 class="product-title">Floral Bloom Twirl Dress</h3>
+          <div class="product-rating">
+            ★★★★★ <span class="rating-count">(37)</span>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$29.99</span>
+            <button class="add-to-cart-btn" data-id="6" data-name="Floral Bloom Twirl Dress" data-price="29.99">
+              <span>+ Add</span> 🛒
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 7: Babies -->
+      <article class="product-card" data-category="babies" data-name="Teddy Bear Fleece Sleeper" data-price="27.99">
+        <div class="card-badge">Best Seller</div>
+        <div class="card-wishlist" title="Add to Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+        </div>
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" rx="16" fill="#FFF9E6" />
+            <!-- Teddy Sleeper Body -->
+            <path d="M65 60 C65 60 80 50 100 50 C120 50 135 60 135 60 L145 155 H115 L100 130 L85 155 H55 Z"
+              fill="#FBBF24" />
+            <!-- Hood with Bear Ears -->
+            <circle cx="70" cy="35" r="10" fill="#D97706" />
+            <circle cx="130" cy="35" r="10" fill="#D97706" />
+            <!-- Zipper -->
+            <line x1="100" y1="50" x2="100" y2="130" stroke="#B45309" stroke-width="3" />
+          </svg>
+        </div>
+        <div class="product-details">
+          <span class="product-category-tag">Babies (0-24m)</span>
+          <h3 class="product-title">Teddy Bear Fleece Sleeper</h3>
+          <div class="product-rating">
+            ★★★★★ <span class="rating-count">(72)</span>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$27.99</span>
+            <button class="add-to-cart-btn" data-id="7" data-name="Teddy Bear Fleece Sleeper" data-price="27.99">
+              <span>+ Add</span> 🛒
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 8: Kids -->
+      <article class="product-card" data-category="kids" data-name="Explorer Tee & Shorts Set" data-price="36.00">
+        <div class="card-badge" style="background: var(--mint); color: white;">New</div>
+        <div class="card-wishlist" title="Add to Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+        </div>
+        <div class="product-img-wrapper">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" rx="16" fill="#E8F8F5" />
+            <!-- T-Shirt -->
+            <path d="M55 50 L75 35 H125 L145 50 L135 105 H65 Z" fill="#38BDF8" />
+            <polygon points="100,50 85,85 115,85" fill="#FFD166" />
+            <!-- Shorts -->
+            <path d="M68 115 H132 V155 H105 L100 135 L95 155 H68 Z" fill="#059669" />
+          </svg>
+        </div>
+        <div class="product-details">
+          <span class="product-category-tag">Kids (5-12y)</span>
+          <h3 class="product-title">Explorer Tee & Shorts Set</h3>
+          <div class="product-rating">
+            ★★★★☆ <span class="rating-count">(21)</span>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">$36.00</span>
+            <button class="add-to-cart-btn" data-id="8" data-name="Explorer Tee & Shorts Set" data-price="36.00">
+              <span>+ Add</span> 🛒
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- Interactive Slide-out Shopping Cart Drawer -->
+  <div id="cartDrawerOverlay" class="cart-drawer-overlay"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Cart">
+    <div class="cart-drawer-header">
+      <h3 class="cart-drawer-title">
+        <span>🛍️ Your Shopping Cart</span>
+      </h3>
+      <button id="closeDrawerBtn" class="close-drawer-btn" aria-label="Close Cart">✕</button>
+    </div>
+
+    <div id="cartDrawerItems" class="cart-drawer-items">
+      <div class="empty-cart-msg">
+        <div class="empty-cart-icon">🛒</div>
+        <p style="font-size: 1.1rem; font-weight: 700; margin-bottom: 6px;">Your cart is empty!</p>
+        <p style="font-size: 0.9rem;">Add some cute outfits for your little pekes!</p>
+      </div>
+    </div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span id="cartDrawerTotal" style="color: var(--primary);">$0.00</span>
+      </div>
+      <button id="checkoutBtn" class="checkout-btn">Proceed to Checkout 🚀</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Footer Section -->
+  <footer class="footer" id="contact">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon">🧸</div>
+          <div class="logo-text">Pekes <span>Fashion</span></div>
+        </a>
+        <p>Creating joyful, comfortable, and sustainable clothing for little dreamers and active explorers!</p>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#products">New Arrivals</a></li>
+          <li><a href="#products">Best Sellers</a></li>
+          <li><a href="#about">Our Story</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Categories</h4>
+        <ul class="footer-links">
+          <li><a href="#products">Babies (0-24m)</a></li>
+          <li><a href="#products">Toddlers (2-4y)</a></li>
+          <li><a href="#products">Kids (5-12y)</a></li>
+          <li><a href="#products">Accessories</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">Join Our Pekes Club 💌</h4>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Get 10% off your next purchase and secret sales!</p>
+        <form class="newsletter-form"
+          onsubmit="event.preventDefault(); alert('Thank you for subscribing to Pekes Club! 🎉');">
+          <input type="email" class="newsletter-input" placeholder="Your email address..." required
+            aria-label="Subscribe to newsletter">
+          <button type="submit" class="newsletter-btn">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Pekes Fashion Inc. All rights reserved. Crafted with ❤️ for kids.</div>
+      <div style="display: flex; gap: 16px;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Dynamic Functionality (DOM Manipulation) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ----------------------------------------------------
+      // State Management
+      // ----------------------------------------------------
+      let cart = [];
+
+      // ----------------------------------------------------
+      // DOM Elements Selection
+      // ----------------------------------------------------
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const productCards = document.querySelectorAll('.product-card');
+      const searchInput = document.getElementById('searchInput');
+      const cartCountBadge = document.getElementById('cartCountBadge');
+      const cartBtn = document.getElementById('cartBtn');
+      const cartDrawer = document.getElementById('cartDrawer');
+      const cartDrawerOverlay = document.getElementById('cartDrawerOverlay');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const cartDrawerItems = document.getElementById('cartDrawerItems');
+      const cartDrawerTotal = document.getElementById('cartDrawerTotal');
+      const toastContainer = document.getElementById('toastContainer');
+      const wishlistBtns = document.querySelectorAll('.card-wishlist');
+
+      // ----------------------------------------------------
+      // 1. Dynamic Product Filtering & Live Search
+      // ----------------------------------------------------
+      let activeFilter = 'all';
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Update active button UI
+          filterButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          activeFilter = btn.getAttribute('data-filter');
+          filterProducts();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterProducts);
+      }
+
+      function filterProducts() {
+        const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+        productCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          const name = card.getAttribute('data-name').toLowerCase();
+
+          const matchesCategory = (activeFilter === 'all' || category === activeFilter);
+          const matchesSearch = name.includes(query);
+
+          if (matchesCategory && matchesSearch) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      }
+
+      // ----------------------------------------------------
+      // 2. Interactive "Add to Cart" Functionality & Counter
+      // ----------------------------------------------------
+      const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+
+      addToCartButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-id');
+          const name = btn.getAttribute('data-name');
+          const price = parseFloat(btn.getAttribute('data-price'));
+
+          addToCart(id, name, price);
+          showToast(`Added <strong>${name}</strong> to cart! 🛍️`);
+        });
+      });
+
+      function addToCart(id, name, price) {
+        const existingItem = cart.find(item => item.id === id);
+
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({ id, name, price, quantity: 1 });
+        }
+
+        updateCartUI();
+      }
+
+      function updateCartUI() {
+        // Calculate total count
+        const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+        // Update header counter badge
+        cartCountBadge.textContent = totalCount;
+
+        // Add counter bounce animation
+        cartCountBadge.classList.add('bump');
+        setTimeout(() => {
+          cartCountBadge.classList.remove('bump');
+        }, 300);
+
+        // Render Cart Drawer Content
+        renderCartDrawer();
+      }
+
+      function renderCartDrawer() {
+        if (cart.length === 0) {
+          cartDrawerItems.innerHTML = `
+            <div class="empty-cart-msg">
+              <div class="empty-cart-icon">🛒</div>
+              <p style="font-size: 1.1rem; font-weight: 700; margin-bottom: 6px;">Your cart is empty!</p>
+              <p style="font-size: 0.9rem;">Add some cute outfits for your little pekes!</p>
+            </div>
+          `;
+          cartDrawerTotal.textContent = '$0.00';
+          return;
+        }
+
+        let itemsHtml = '';
+        let totalPrice = 0;
+
+        cart.forEach(item => {
+          const itemTotal = item.price * item.quantity;
+          totalPrice += itemTotal;
+
+          itemsHtml += `
+            <div class="cart-item">
+              <div class="cart-item-img">
+                <svg viewBox="0 0 100 100" fill="none" width="100%" height="100%">
+                  <rect width="100" height="100" rx="8" fill="#EBF4FF"/>
+                  <circle cx="50" cy="50" r="25" fill="#FF85A1"/>
+                </svg>
+              </div>
+              <div class="cart-item-info">
+                <div class="cart-item-title">${item.name}</div>
+                <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                <div class="cart-item-qty">
+                  <button class="qty-btn" onclick="changeQuantity('${item.id}', -1)">-</button>
+                  <span style="font-weight: 700; font-size: 0.9rem;">${item.quantity}</span>
+                  <button class="qty-btn" onclick="changeQuantity('${item.id}', 1)">+</button>
+                </div>
+              </div>
+              <button class="remove-item-btn" onclick="removeFromCart('${item.id}')" title="Remove item">🗑️</button>
+            </div>
+          `;
+        });
+
+        cartDrawerItems.innerHTML = itemsHtml;
+        cartDrawerTotal.textContent = `$${totalPrice.toFixed(2)}`;
+      }
+
+      // Expose quantity change & remove functions globally for inline onclick
+      window.changeQuantity = function (id, delta) {
+        const item = cart.find(i => i.id === id);
+        if (item) {
+          item.quantity += delta;
+          if (item.quantity <= 0) {
+            cart = cart.filter(i => i.id !== id);
+          }
+          updateCartUI();
+        }
+      };
+
+      window.removeFromCart = function (id) {
+        cart = cart.filter(i => i.id !== id);
+        updateCartUI();
+      };
+
+      // ----------------------------------------------------
+      // 3. Cart Drawer Toggle (Open/Close)
+      // ----------------------------------------------------
+      cartBtn.addEventListener('click', () => {
+        cartDrawer.classList.add('open');
+        cartDrawerOverlay.classList.add('open');
+      });
+
+      function closeDrawer() {
+        cartDrawer.classList.remove('open');
+        cartDrawerOverlay.classList.remove('open');
+      }
+
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      cartDrawerOverlay.addEventListener('click', closeDrawer);
+
+      // Checkout Button Action
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        if (cart.length === 0) {
+          alert('Your shopping cart is currently empty! Add some outfits first.');
+          return;
+        }
+        alert('🎉 Order Placed Successfully! Thank you for shopping with Pekes Fashion!');
+        cart = [];
+        updateCartUI();
+        closeDrawer();
+      });
+
+      // ----------------------------------------------------
+      // 4. Toast Notification Manager
+      // ----------------------------------------------------
+      function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<span>✨</span> <div>${message}</div>`;
+
+        toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          toast.remove();
+        }, 3000);
+      }
+
+      // ----------------------------------------------------
+      // 5. Wishlist Heart Toggle
+      // ----------------------------------------------------
+      wishlistBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          btn.classList.toggle('active');
+          const isLiked = btn.classList.contains('active');
+          const cardName = btn.closest('.product-card').getAttribute('data-name');
+
+          if (isLiked) {
+            showToast(`Saved <strong>${cardName}</strong> to your Wishlist ❤️`);
+          } else {
+            showToast(`Removed <strong>${cardName}</strong> from Wishlist`);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+
+</html>
